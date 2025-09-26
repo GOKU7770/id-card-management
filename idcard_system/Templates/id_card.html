@@ -1,0 +1,183 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee ID Card</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to right, #e3f2fd, #bbdefb); /* Soft Blue Gradient */
+            font-family: "Arial", sans-serif;
+            position: relative; /* Allows absolute positioning for the back button */
+        }
+
+        /* ✅ Back to Home Button */
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #007BFF;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s ease;
+            box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.2);
+        }
+        .back-btn:hover {
+            background: #0056b3;
+        }
+
+        .id-card {
+            width: 420px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 320px; 
+        }
+        .company-logo {
+            width: 75px;
+            height: 75px;
+            margin-bottom: 20px;
+        }
+        .photo {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            border: 4px solid #007BFF;
+            margin: 25px auto;
+        }
+        h3 {
+            margin: 14px 0;
+            color: #2C3E50;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .details {
+            text-align: left;
+            font-size: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            box-shadow: inset 0px 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        .details p {
+            margin: 12px 0;
+            font-size: 14px;
+            color: #333;
+        }
+        .qr-code {
+            margin-top: 20px;
+            background: #ffffff;
+            padding: 10px;
+            display: inline-block;
+            border-radius: 10px;
+            box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        .qr-code img {
+            width: 90px;
+            height: 90px;
+            border-radius: 5px;
+        }
+        .footer {
+            position: relative;
+            width: 100%;
+            font-size: 12px;
+            color: gray;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* ✅ Buttons Now Stacked Vertically */
+        .btn-container {
+            display: flex;
+            flex-direction: column; /* Stacks buttons vertically */
+            align-items: center; /* Center aligns buttons */
+            margin-top: 25px;
+            gap: 12px; /* Adds space between buttons */
+        }
+        .btn {
+            padding: 12px 18px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.3s ease;
+            box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.2);
+            width: 80%;
+        }
+        .btn-primary {
+            background: #007BFF;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+        .btn-secondary {
+            background: #17a2b8;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #117a8b;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #1e7e34;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ✅ Back to Home Button -->
+<a href="{% url 'home' %}" class="back-btn">⬅ Back to Home</a>
+
+<div class="id-card">
+    <img src="{% static 'company_logo.png' %}" alt="Company Logo" class="company-logo">
+    <h3>{{ id_card.emp_name }}</h3>
+    <img src="{{ id_card.emp_photo.url }}" alt="Employee Photo" class="photo">
+    
+    <div class="details">
+        <p><strong>ID:</strong> {{ id_card.emp_id }}</p>
+        <p><strong>Number:</strong> {{ id_card.emp_number }}</p>
+        <p><strong>Designation:</strong> {{ id_card.emp_designation }}</p>
+        <p><strong>Email:</strong> {{ id_card.emp_email }}</p>
+        <p><strong>Blood Group:</strong> {{ id_card.emp_blood_group }}</p>
+        <p><strong>Joining Date:</strong> {{ id_card.emp_joining_date|date:"d/m/Y" }}</p>
+        <p><strong>Work Time:</strong> {{ id_card.emp_work_time }} Hr</p>
+        <p><strong>Address:</strong> {{ id_card.emp_address }}</p>
+    </div>
+
+    <div class="qr-code">
+        <img src="{{ id_card.qr_code.url }}" alt="QR Code">
+    </div>
+
+   
+    <div class="btn-container">
+        
+        <a href="{% url 'vertical_id_card_pdf' id_card.emp_id %}" class="btn btn-secondary">Download Modern Vertical PDF</a>
+        <a href="{% url 'email_id_card_pdf' id_card.emp_id %}" class="btn btn-success">Send ID Card via Email</a>
+    </div>
+
+    <div class="footer">
+        <p>&copy; {{ year }} Rakini Softech Pvt Ltd | All Rights Reserved</p>
+    </div>
+</div>
+
+</body>
+</html>

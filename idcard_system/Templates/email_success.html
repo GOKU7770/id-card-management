@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Sent Successfully</title>
+    <style>
+        body {
+            font-family: "Arial", sans-serif;
+            background: linear-gradient(to right, #e3f2fd, #bbdefb); /* Soft Blue Gradient */
+            text-align: center;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            margin: 50px auto;
+        }
+
+        h2 {
+            color: #2C3E50;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #444;
+            margin: 10px 0;
+        }
+
+        .success-icon {
+            font-size: 50px;
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        /*  Email Log Table */
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            background: #ffffff;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #007BFF;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        td {
+            color: #333;
+            background: #f9f9f9;
+        }
+
+        /* Alternate Row Color */
+        tr:nth-child(even) {
+            background: #f1f1f1;
+        }
+
+        /*  Back Button */
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #007BFF;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s ease;
+        }
+        .back-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="success-icon">✅</div>
+        <h2>Email Sent Successfully!</h2>
+        <p><strong>ID Card for {{ id_card.emp_name }}</strong> has been sent to <strong>{{ id_card.emp_email }}</strong>.</p>
+
+        <!-- Email Log Table -->
+        <h2>Email Log</h2>
+        <table>
+            <tr>
+                <th>Emp ID</th>
+                <th>Email</th>
+                <th>Sent At</th>
+                <th>Status</th>
+            </tr>
+            {% for log in email_logs %}
+            <tr>
+                <td>{{ log.emp_id }}</td>
+                <td>{{ log.emp_email }}</td>
+                <td>{{ log.sent_at }}</td>
+                <td>{{ log.status }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <!--  Back to Home Button -->
+        <a href="{% url 'home' %}" class="back-btn">⬅ Back to Home</a>
+    </div>
+
+</body>
+</html>
